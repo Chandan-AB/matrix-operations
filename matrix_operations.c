@@ -9,16 +9,16 @@ void det(int m, int n, int arr[m][n]);
 void adj(int m, int n, int arr[m][n]);
 void inverse(int m, int n, int arr[m][n]);
 int main(){
-start:
     int m, n, ch;
+    do{
     printf("Enter the number of rows (MAX %d): ", MAX_ROWS);
     scanf("%d", &m);
     printf("Enter the number of columns (MAX %d): ", MAX_COLS);
     scanf("%d", &n);
-    if(m>10 || m<0 || n>10 || n<0){
+    if(m > MAX_ROWS || m < 0 || n > MAX_COLS || n < 0){
         printf("ERROR! Please enter the number of rows/columns between 0 to 10");
-        goto start;
-    }
+    } 
+    } while(m > MAX_ROWS || m < 0 || n > MAX_COLS || n < 0);
     do{
         printf("1. To find transpose of a matrix.\n"
            "2. To perform addition operation on two matrices.\n"
@@ -27,5 +27,10 @@ start:
            "5. To find adjoint of a matrix.\n"
            "6. To find inverse of a matrix.\n"
            "7. Exit\n");
+        printf("Enter your choice:");
+        scanf("%d", &ch);
     } while(ch != 7);
+    switch(ch){
+        case 1:
+    }
 }
